@@ -1,17 +1,37 @@
 <div align="center">
 
-# ✈️ Travel Mate (트래블메이트)
+# ✈️ TravelMate (트래블메이트)
 
-> **여행 준비부터 관리까지, 한 번에.**  
-> *All-in-One Travel Planning & Management Platform*
+> **여행 준비부터 관리까지, 한 곳에서.**  
+> *All-in-One Travel Planning Web Service*
 
 <br/>
 
-[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg?style=for-the-badge&color=596070)](https://github.com/your-username/TravelMate)
-[![Project](https://img.shields.io/badge/project-Backend_Final-blue.svg?style=for-the-badge&color=757F99)](#)
-[![Team](https://img.shields.io/badge/team-2_members-blue.svg?style=for-the-badge&color=94A9BE)](#-team)
+![Java](https://img.shields.io/badge/Java-17-596070?style=for-the-badge)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.1.2-757F99?style=for-the-badge)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-94A9BE?style=for-the-badge)
+
+<br/>
+
+<img src="docs/images/home.png" width="360" alt="TravelMate 메인 화면"/>
 
 </div>
+
+---
+
+## 📌 프로젝트 개요
+
+### 기획 의도
+해외여행을 준비할 때는 일정, 예산, 준비물, 현지 정보, 캐리어 준비가 여러 앱과 사이트에 흩어져 있다.  
+TravelMate는 **일정 등록 → 예산·준비물 관리 → 현지 날씨·환율 확인 → 캐리어 대여 → 후기 공유**를 하나의 서비스에서 처리하도록 만든 여행 준비 웹 서비스이다.
+
+### 주요 고객
+- 여행을 준비하는 모든 연령
+- 캐리어를 새로 사기 부담스러운 단기 여행자
+
+### 벤치마킹
+- [네이버 여행](https://travel.naver.com/) – 도시별 여행 정보 구성
+- [여행준비가이드](https://travelreadyguide.com/) – 준비물 체크리스트
 
 ---
 
@@ -19,44 +39,38 @@
 
 <br>
 
-### 🗓 Trip Planner
+### 🗓 여행 일정 관리
 **"여행 일정, <span style="color: #596070">한 곳에서</span> 정리하세요."**
-> 여행을 등록하고 날짜별 일정과 방문할 장소, 메모를 남길 수 있습니다. 흩어져 있던 계획을 하나의 여행 페이지에서 확인하세요.
+> 국가·도시·기간·예산·출발지·도착지를 입력해 일정을 등록하고 상세 조회, 삭제할 수 있습니다. 일정을 등록하면 기본 준비물이 자동으로 생성됩니다.
 
 <br>
 
-### 💰 Budget Manager
-**"얼마 썼는지, <span style="color: #757F99">바로 보이게.</span>"**
-> 여행 경비를 정하고 지출을 기록하면 항목별 사용 금액과 남은 예산을 분석해 보여줍니다.
+### 💰 예산 관리 · ✅ 준비물 체크리스트
+**"얼마 썼는지, 무엇을 챙겼는지 <span style="color: #757F99">바로 보이게.</span>"**
+> 총 예산을 설정하고 지출을 분류별로 기록하면 남은 예산을 확인할 수 있습니다. 준비물은 추가·체크·삭제가 가능합니다.
 
 <br>
 
-### ✅ Packing Checklist
-**"빠뜨린 짐, <span style="color: #94A9BE">이제 없습니다.</span>"**
-> 여행별 준비물 체크리스트를 만들고, 챙긴 항목을 체크하면 완료율이 표시됩니다.
+### 🌏 실시간 여행 정보 (외부 API)
+**"떠나기 전, <span style="color: #94A9BE">꼭 알아야 할 정보.</span>"**
+> 국가나 도시를 검색하면 현지 실시간 날씨, 원화 기준 환율, 출발지 기준 예상 이동시간을 보여줍니다.
 
 <br>
 
-### 🧳 Carrier Rental
+### 🧳 캐리어 대여
 **"캐리어, <span style="color: #596070">사지 말고 빌리세요.</span>"**
-> 인치별 캐리어 상품을 보고 예약 → 결제 → 반납까지 사이트 안에서 처리합니다.
+> 인치별 캐리어 조회, 찜, 장바구니, 바로 대여, 대여 내역 확인·취소까지 지원합니다. 같은 기간에 이미 예약된 캐리어는 대여할 수 없습니다.
 
 <br>
 
-### 🌏 Travel Info
-**"떠나기 전, <span style="color: #757F99">꼭 알아야 할 정보.</span>"**
-> 항공, 비자, 날씨, 현지 물가 정보를 외부 API로 받아와 여행지별로 보여줍니다.
+### 💬 후기 커뮤니티
+**"다녀온 사람에게 <span style="color: #757F99">물어보세요.</span>"**
+> 후기·Q&A 게시글과 댓글을 작성할 수 있습니다. 수정·삭제는 작성자 본인과 관리자만 가능합니다.
 
 <br>
 
-### 💬 Community
-**"다녀온 사람에게 <span style="color: #94A9BE">물어보세요.</span>"**
-> 여행 후기 게시글과 Q&A를 작성하고 댓글로 정보를 나눌 수 있습니다.
-
-<br>
-
-### 👤 Member
-> 회원가입, 로그인, 마이페이지. Spring Security + JWT 기반 인증을 사용합니다.
+### 🛠 관리자
+> 캐리어 등록, 전체 대여 조회, 대여 상태 변경(예약 → 사용 중 → 반납 완료 / 취소)
 
 <br>
 
@@ -68,98 +82,200 @@
 
 ### Frontend
 ![Mustache](https://img.shields.io/badge/Mustache-596070?style=for-the-badge)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap_5.3-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
+![Bootstrap Icons](https://img.shields.io/badge/Bootstrap_Icons-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
 
 ### Backend
-![Java 17](https://img.shields.io/badge/Java_17-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot_4-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
-![Lombok](https://img.shields.io/badge/Lombok-BC4521?style=for-the-badge)
+![Java](https://img.shields.io/badge/Java_17-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot_4.1.2-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
 ![Spring Data JPA](https://img.shields.io/badge/Spring_Data_JPA-6DB33F?style=for-the-badge&logo=spring&logoColor=white)
-![Spring Security](https://img.shields.io/badge/Spring_Security-6DB33F?style=for-the-badge&logo=springsecurity&logoColor=white)
-![JWT](https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+![Lombok](https://img.shields.io/badge/Lombok-BC4521?style=for-the-badge)
 
-### Infrastructure
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+### Database & Build
+![MySQL](https://img.shields.io/badge/MySQL_8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 ![Gradle](https://img.shields.io/badge/Gradle-02303A?style=for-the-badge&logo=gradle&logoColor=white)
+
+### Tools
+![IntelliJ IDEA](https://img.shields.io/badge/IntelliJ_IDEA-000000?style=for-the-badge&logo=intellijidea&logoColor=white)
+![Figma](https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white)
+![Notion](https://img.shields.io/badge/Notion-000000?style=for-the-badge&logo=notion&logoColor=white)
 
 </div>
 
----
+### 외부 API
 
-## 🏗 Architecture
-
-```
-Browser ─▶ Controller ─▶ Service ─▶ Repository(CrudRepository) ─▶ MySQL
-   ▲            │                                      
-   └── Mustache View (layouts/header · footer)     External API (날씨·환율 등)
-```
-
-```
-src/main/java/.../travelmate
- ├── controller   # 요청 처리, DTO로 폼 값 받기
- ├── dto          # ...DTO (폼 ↔ 엔티티 변환)
- ├── entity       # JPA 엔티티
- ├── repository   # CrudRepository
- ├── service      # 비즈니스 로직
- └── config       # Spring Security, JWT 설정
-
-src/main/resources
- ├── templates/layouts   # header, footer
- ├── static              # css, images, fonts
- └── application.properties
-```
+| API | 용도 |
+|:---|:---|
+| [REST Countries](https://restcountries.com/) | 국가 정보 (통화, 시간대 등) |
+| [CountriesNow](https://countriesnow.space/) | 국가별 도시 목록 |
+| [Open-Meteo](https://open-meteo.com/) | 지오코딩(좌표 검색), 현지 실시간 날씨 |
+| [ExchangeRate-API](https://open.er-api.com/) | 원화(KRW) 기준 실시간 환율 |
 
 ---
 
-## 🎨 Design
+## 🏗 시스템 구조
 
-| Color | Hex | 용도 |
-|:---:|:---:|:---|
-| ![#EAF1F1](https://img.shields.io/badge/-%20%20%20%20-EAF1F1?style=flat-square) | `#EAF1F1` | 배경 |
-| ![#596070](https://img.shields.io/badge/-%20%20%20%20-596070?style=flat-square) | `#596070` | 본문 글자 |
-| ![#757F99](https://img.shields.io/badge/-%20%20%20%20-757F99?style=flat-square) | `#757F99` | 강조 |
-| ![#94A9BE](https://img.shields.io/badge/-%20%20%20%20-94A9BE?style=flat-square) | `#94A9BE` | 버튼 |
-| ![#B2CDDF](https://img.shields.io/badge/-%20%20%20%20-B2CDDF?style=flat-square) | `#B2CDDF` | 보조 |
-| ![#C9D9E6](https://img.shields.io/badge/-%20%20%20%20-C9D9E6?style=flat-square) | `#C9D9E6` | 카드 테두리 |
+```
+Browser ─▶ Controller ─▶ Service ─▶ Repository (Spring Data JPA) ─▶ MySQL (traveldb)
+   ▲            │              │
+   │            │              └─▶ RestTemplate ─▶ 외부 API 4종
+   └── Mustache 템플릿 ◀── Model
+```
 
-- Font: 조선굴림체
-- Layout: 큰 히어로 사진 + 카드형 섹션
+- 요청은 Controller가 받아 Service 또는 Repository를 거쳐 MySQL을 조회·저장한다.
+- 결과를 Model에 담아 Mustache 템플릿이 HTML로 응답한다.
+- 로그인 상태는 `HttpSession`으로 유지한다.
+
+### 사이트 맵
+<img src="docs/images/sitemap.png" width="720" alt="사이트 맵"/>
+
+### 메뉴별 권한
+
+| 구성 | 기능 | 비회원 | 회원 | 관리자 |
+|:---|:---|:---:|:---:|:---:|
+| 메인 | 메인 열람, 회원가입, 로그인 | ● | ● | ● |
+| 여행정보 | 국가·도시 검색, 날씨, 환율, 이동시간 | ● | ● | ● |
+| 캐리어 | 목록·상세 열람 | ● | ● | ● |
+| 캐리어 | 찜, 장바구니, 대여, 대여 내역·취소 | | ● | ● |
+| 여행 | 본인 일정·예산·준비물 관리 | | ● | ● |
+| 커뮤니티 | 글·댓글 열람 | ● | ● | ● |
+| 커뮤니티 | 글·댓글 작성 (수정·삭제는 본인 글만, 관리자는 전체) | | ● | ● |
+| 회원 | 마이페이지 정보 수정, 탈퇴 | | ● | ● |
+| 관리자 | 캐리어 등록, 대여 상태 관리 | | | ● |
+
+---
+
+## 🗄 데이터베이스
+
+**DB명:** `traveldb` · **테이블 10개**
+
+| 테이블 | 설명 |
+|:---|:---|
+| `members` | 회원 (아이디, 비밀번호, 이름, 권한 USER / ADMIN) |
+| `trip_plans` | 여행 일정 (국가, 도시, 위도·경도, 기간, 총 예산, 출발지·도착지) |
+| `budget_expenses` | 지출 내역 |
+| `packing_items` | 준비물 체크리스트 |
+| `carriers` | 대여용 캐리어 (인치, 1일 대여료) |
+| `wishes` | 찜한 캐리어 |
+| `cart_items` | 장바구니 |
+| `rentals` | 대여 내역 (점유 기간, 상태 RESERVED / IN_USE / COMPLETED / CANCELED) |
+| `community_posts` | 후기·Q&A 게시글 |
+| `community_comments` | 댓글 |
+
+> 테이블 간 관계는 `member_id` 등 id 값을 직접 저장하는 방식이며, DB 외래키(FK) 제약은 걸지 않았다.
+
+<details>
+<summary><b>ERD 보기</b></summary>
+<br>
+<img src="docs/images/erd.png" width="420" alt="ERD"/>
+</details>
+
+---
+
+## 🔑 핵심 구현
+
+| 기능 | 위치 | 구현 내용 |
+|:---|:---|:---|
+| 회원가입 | `MemberController` | 폼 값을 DTO로 받아 빈 값·아이디 중복 검사 후 엔티티로 변환해 `save()` |
+| 로그인 | `MemberController` | 아이디로 회원을 찾아 비밀번호 비교, 성공 시 `HttpSession`에 `loginMember` 저장 |
+| 일정 등록 | `TripPlanController`, `TripPlanDto` | 로그인·입력값·날짜 순서 검사, 빈 칸은 `toEntity()`에서 기본값 처리, 저장 후 기본 준비물 자동 생성 |
+| 본인 확인 | `TripPlanController` 외 | 주소의 id만 바꿔 다른 회원의 일정·대여·장바구니에 접근하지 못하도록 서버에서 본인 여부 확인 |
+| 현지 날씨 | `TravelFeatureService` | 도시 위도·경도로 Open-Meteo 호출, 날씨 코드를 한글 문구로 변환 |
+| 환율 | `TravelInfoService` | 현지 통화 대비 원화 환율을 1단위 가격으로 표시 |
+| 이동시간 | `TravelInfoService` | 출발지를 지오코딩해 좌표를 얻고 **하버사인 공식**으로 직선거리 계산. 출발지가 비면 국내는 서울, 해외는 인천국제공항 기준 |
+| 캐리어 대여 | `RentalService` | 택배 수령이면 대여 기간 앞뒤로 2일씩 더한 **점유 기간** 계산 후 중복 예약 차단, 통과 시 `RESERVED`로 저장 |
+| 중복 검사 | `RentalRepository` | 취소·완료되지 않은 대여 중 점유 기간이 겹치는 건이 있는지 JPQL로 조회 |
+| 수정 권한 | `TravelFeatureService` | 게시글·댓글 수정·삭제는 작성자 본인 또는 관리자만 허용 |
+| 기본 데이터 | `DataInitializer` | 서버 시작 시 `count() == 0`일 때만 회원·캐리어 기본 데이터 저장 (재시작해도 중복 없음) |
+
+---
+
+## 🖥 구현 화면
+
+| 여행 정보 검색 (날씨·환율·이동시간) |
+|:---:|
+| <img src="docs/images/travel-info.png" width="760"/> |
+
+| 여행 일정 등록 | 여행 일정 상세 |
+|:---:|:---:|
+| <img src="docs/images/trip-new.png" width="380"/> | <img src="docs/images/trip-detail.png" width="380"/> |
+
+| 예산 관리 | 준비물 체크리스트 |
+|:---:|:---:|
+| <img src="docs/images/budget.png" width="380"/> | <img src="docs/images/packing.png" width="380"/> |
+
+| 캐리어 목록 | 장바구니 |
+|:---:|:---:|
+| <img src="docs/images/carriers.png" width="380"/> | <img src="docs/images/cart.png" width="380"/> |
+
+| 대여 내역 | 관리자 대여 관리 |
+|:---:|:---:|
+| <img src="docs/images/rentals.png" width="380"/> | <img src="docs/images/admin-rentals.png" width="380"/> |
+
+| 후기 게시판 & 댓글 | MySQL 저장 데이터 |
+|:---:|:---:|
+| <img src="docs/images/community.png" width="380"/> | <img src="docs/images/mysql.png" width="380"/> |
+
+<details>
+<summary><b>Figma 화면 설계 보기</b></summary>
+<br>
+<img src="docs/images/figma.png" width="720" alt="Figma 화면 설계"/>
+</details>
 
 ---
 
 ## 🚀 Getting Started
 
-### 1. Clone the repository
+### 1. Clone
 ```bash
 git clone https://github.com/nnohi/travel-mate.git
 cd travel-mate
 ```
 
-### 2. Create Database
+### 2. DB 생성
 ```sql
 CREATE DATABASE traveldb DEFAULT CHARACTER SET utf8mb4;
 ```
 
-### 3. Configure DB
-접속 정보는 환경변수로 넣습니다. 없으면 기본값(`localhost:3306/traveldb`, `root`, 빈 비밀번호)을 씁니다.
+### 3. DB 접속 정보
+환경변수로 넣는다. 없으면 기본값(`localhost:3306/traveldb`, `root`, 빈 비밀번호)을 쓴다.
 
-```bash
-# Windows (PowerShell)
-$env:DB_USERNAME="root"
-$env:DB_PASSWORD="YOUR_PASSWORD"
+IntelliJ: `Run > Edit Configurations > Environment variables`
+```
+DB_USERNAME=root;DB_PASSWORD=내비밀번호
 ```
 
-테이블은 `spring.jpa.hibernate.ddl-auto=update` 설정으로 실행 시 자동 생성됩니다. 자세한 내용은 [DB_SETUP.md](DB_SETUP.md)를 참고하세요.
-
-> MySQL을 쓸 수 없는 경우: 실행 옵션에 `--spring.profiles.active=h2` (H2 인메모리 DB)
-
-### 4. Run
+### 4. 실행
 ```bash
 ./gradlew bootRun
 # http://localhost:8080
 ```
+테이블은 `ddl-auto=update`로 자동 생성되고, 처음 한 번만 기본 데이터가 들어간다. 자세한 내용은 [DB_SETUP.md](DB_SETUP.md) 참고.
+
+> MySQL을 쓸 수 없는 경우: 실행 옵션에 `--spring.profiles.active=h2`
+
+---
+
+## 📅 추진 일정
+
+| 단계 | 1주 | 2주 | 3주 | 4주 |
+|:---|:---:|:---:|:---:|:---:|
+| 제안·기획 | ● | | | |
+| DB 설계·구현 | | ● | | |
+| 디자인·레이아웃 | | ● | | |
+| 기능 구현 | | | ● | |
+| 테스트·디버깅 | | | ● | |
+| 최종 문서 작성 | | | | ● |
+
+회의록과 일정은 [Notion](https://app.notion.com/p/Travel-Mate-420bfc66c97880c3b1f5d3d8a07b9df5)에서 관리했다.
+
+---
+
+## 🔭 향후 발전 방안
+
+- 비밀번호 암호화와 Spring Security 적용
+- 실제 결제 연동
+- 캐리어·후기 이미지 업로드
 
 ---
 
@@ -174,8 +290,6 @@ $env:DB_PASSWORD="YOUR_PASSWORD"
 
 <div align="center">
 
-**Travel Mate** &copy; 2026. All rights reserved.
-<br>
-Made with 🩵 by the Travel Mate Team.
+**TravelMate** &copy; 2026 Dongyang Mirae University Backend Project
 
 </div>
