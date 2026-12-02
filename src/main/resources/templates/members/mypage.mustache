@@ -1,0 +1,107 @@
+{{> layouts/header }}
+<h3 class="fw-bold mb-4">마이페이지 (내 활동 요약 &amp; 회원정보 관리)</h3>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card text-center shadow-sm p-3">
+            <div class="text-muted small">등록된 내 여행 일정</div>
+            <div class="fs-2 fw-bold text-primary">{{tripCount}}건</div>
+            <a href="/trips" class="small">여행·예산·준비물 관리 →</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center shadow-sm p-3">
+            <div class="text-muted small">캐리어 대여 내역</div>
+            <div class="fs-2 fw-bold text-success">{{rentalCount}}건</div>
+            <a href="/rentals/my" class="small">대여·배송 현황 보기 →</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center shadow-sm p-3">
+            <div class="text-muted small">관심 캐리어 찜</div>
+            <div class="fs-2 fw-bold text-danger">{{wishCount}}개</div>
+            <a href="/wishes" class="small">찜 목록 바로가기 →</a>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-3">내 정보 수정</h5>
+                <form action="/members/mypage/update" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">아이디 (변경 불가)</label>
+                        <input type="text" class="form-control" value="{{loginMember.loginId}}" disabled>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">이름</label>
+                        <input type="text" name="name" class="form-control" value="{{loginMember.name}}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">연락처</label>
+                        <input type="text" name="phone" class="form-control" value="{{loginMember.phone}}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">새 비밀번호 (변경 시에만 입력)</label>
+                        <input type="password" name="newPassword" class="form-control" placeholder="변경하지 않으려면 비워두세요">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">회원 정보 저장</button>
+                </form>
+            </div>
+        </div>
+
+        {{^loginMember.admin}}
+        <div class="card shadow-sm mt-3 border-danger">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-2 text-danger">회원 탈퇴</h5>
+                <p class="small text-muted mb-3">탈퇴하면 내 여행 일정(예산·준비물 포함), 찜, 장바구니, 커뮤니티 글·댓글이 모두 삭제되며 복구할 수 없습니다.</p>
+                <button type="button" class="btn btn-outline-danger w-100" data-bs-toggle="modal" data-bs-target="#withdrawModal">회원 탈퇴</button>
+            </div>
+        </div>
+        {{/loginMember.admin}}
+    </div>
+
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-3">내 여행 일정 바로가기</h5>
+                {{#myTrips}}
+                    <div class="border rounded p-3 mb-2 d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="badge bg-info text-dark">{{country}} · {{city}}</span>
+                            <strong class="ms-1">{{title}}</strong>
+                            <div class="small text-muted">{{startDate}} ~ {{endDate}} ({{nights}}박 {{days}}일)</div>
+                        </div>
+                        <a href="/trips/{{id}}" class="btn btn-sm btn-outline-primary">관리하기</a>
+                    </div>
+                {{/myTrips}}
+                {{^myTrips}}
+                    <p class="text-muted">등록된 여행 일정이 없습니다.</p>
+                {{/myTrips}}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 회원 탈퇴 확인 모달 -->
+<div class="modal fade" id="withdrawModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form action="/members/withdraw" method="post" class="modal-content" onsubmit="return confirm('정말 탈퇴하시겠어요? 이 작업은 되돌릴 수 없습니다.');">
+            <div class="modal-header">
+                <h5 class="modal-title">회원 탈퇴</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p class="small">본인 확인을 위해 비밀번호를 입력해 주세요.</p>
+                <input type="password" name="password" class="form-control" placeholder="비밀번호" required>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">취소</button>
+                <button type="submit" class="btn btn-danger">탈퇴하기</button>
+            </div>
+        </form>
+    </div>
+</div>
+{{> layouts/footer }}

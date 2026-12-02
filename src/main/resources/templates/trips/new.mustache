@@ -1,0 +1,197 @@
+{{> layouts/header }}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="fw-bold mb-0">새 여행 계획 만들기</h4>
+                    <span id="apiBadge" class="badge bg-secondary">외부 API 연결 확인 중...</span>
+                </div>
+
+                <!-- 1. 항공 사이트식 나라 선택 -> 도시 선택 연동 영역 -->
+                <div class="mb-4 p-3 bg-light rounded border">
+                    <label class="form-label fw-bold mb-2"><i class="bi bi-globe-europe-africa"></i> 여행지 선택 (나라 선택 후 도시 선택)</label>
+                    <div class="row g-2">
+                        <div class="col-md-6">
+                            <label class="form-label small text-muted">1단계: 나라 선택</label>
+                            <select id="countrySelect" class="form-select">
+                                <option value="">국가 목록 불러오는 중...</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small text-muted">2단계: 도시 선택</label>
+                            <input type="text" id="cityFilter" class="form-control form-control-sm mb-1" placeholder="도시 검색 (영문 입력)" disabled>
+                            <select id="citySelect" class="form-select" disabled>
+                                <option value="">먼저 나라를 선택하세요</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- API 연동 결과 실시간 표시 박스 -->
+                    <div id="apiResultInfo" class="mt-3 p-2 bg-white rounded border small text-muted d-none"></div>
+                </div>
+
+                <!-- 2. 여행 일정 저장 폼 -->
+                <form action="/trips/new" method="post">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">선택된 국가</label>
+                            <input type="text" id="countryInput" name="country" class="form-control bg-light" placeholder="위에서 나라를 선택하세요" readonly required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">선택된 도시</label>
+                            <input type="text" id="cityInput" name="city" class="form-control bg-light" placeholder="위에서 도시를 선택하세요" readonly required>
+                        </div>
+                    </div>
+
+                    <input type="hidden" id="latInput" name="latitude" value="37.5665">
+                    <input type="hidden" id="lonInput" name="longitude" value="126.9780">
+                    <input type="hidden" id="tzInput" name="timezone" value="Asia/Seoul">
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">출발지</label>
+                            <input type="text" name="departurePlace" class="form-control" placeholder="예: 인천국제공항" autocomplete="off">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">도착지</label>
+                            <input type="text" name="arrivalPlace" class="form-control" placeholder="예: 나리타국제공항" autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">여행 제목</label>
+                        <input type="text" id="titleInput" name="title" class="form-control" placeholder="예: 일본 Tokyo 3박 4일 자유여행" required>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">출발일</label>
+                            <input type="date" name="startDate" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">귀국일</label>
+                            <input type="date" name="endDate" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">여행 메모 &amp; 준비물</label>
+                        <textarea name="memo" rows="3" class="form-control" placeholder="방문할 장소, 맛집, 짐 싸기 메모 등을 적어보세요."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">여행 일정 저장하기</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const countrySelect = document.getElementById('countrySelect');
+    const citySelect = document.getElementById('citySelect');
+    const apiBadge = document.getElementById('apiBadge');
+    const apiResultInfo = document.getElementById('apiResultInfo');
+    const cityFilter = document.getElementById('cityFilter');
+    let allCities = [];
+
+    function renderCities(keyword) {
+        const kw = (keyword || '').trim().toLowerCase();
+        citySelect.innerHTML = '<option value="">-- 도시를 선택하세요 --</option>';
+        allCities.filter(c => c.toLowerCase().includes(kw)).forEach(city => {
+            const opt = document.createElement('option');
+            opt.value = city;
+            opt.textContent = city;
+            citySelect.appendChild(opt);
+        });
+    }
+    cityFilter.addEventListener('input', () => renderCities(cityFilter.value));
+
+    // 페이지 열릴 때 REST Countries API에서 전 세계 국가 목록 로드
+    window.addEventListener('DOMContentLoaded', () => {
+        fetch('/api/locations/countries')
+                .then(res => res.json())
+                .then(countries => {
+                    countrySelect.innerHTML = '<option value="">-- 나라를 선택하세요 --</option>';
+                    if (!countries || countries.length === 0) {
+                        apiBadge.className = 'badge bg-danger';
+                        apiBadge.textContent = '외부 API 응답 없음';
+                        return;
+                    }
+                    apiBadge.className = 'badge bg-success';
+                    apiBadge.textContent = `외부 API 연동 완료 (${countries.length}개국)`;
+
+                    countries.forEach(c => {
+                        const opt = document.createElement('option');
+                        opt.value = c.engName;              // 도시 API 조회용 영문 국가명 (예: Japan)
+                        opt.textContent = `${c.korName} (${c.engName})`;
+                        opt.dataset.kor = c.korName;
+                        opt.dataset.lat = c.latitude;
+                        opt.dataset.lon = c.longitude;
+                        opt.dataset.tz = c.timezone;
+                        countrySelect.appendChild(opt);
+                    });
+                })
+                .catch(() => {
+                    apiBadge.className = 'badge bg-danger';
+                    apiBadge.textContent = 'API 연결 오류';
+                });
+    });
+
+    // 1단계: 나라 선택 시 해당 나라의 도시 목록 API 호출
+    countrySelect.addEventListener('change', function() {
+        const selectedOpt = this.options[this.selectedIndex];
+        const engCountry = this.value;
+
+        if (!engCountry) {
+            citySelect.innerHTML = '<option value="">먼저 나라를 선택하세요</option>';
+            citySelect.disabled = true;
+            cityFilter.disabled = true;
+            return;
+        }
+
+        const korCountry = selectedOpt.dataset.kor;
+        document.getElementById('countryInput').value = korCountry;
+        document.getElementById('cityInput').value = '';
+        document.getElementById('latInput').value = selectedOpt.dataset.lat;
+        document.getElementById('lonInput').value = selectedOpt.dataset.lon;
+        document.getElementById('tzInput').value = selectedOpt.dataset.tz;
+
+        citySelect.disabled = true;
+        cityFilter.disabled = true;
+        citySelect.innerHTML = '<option value="">도시 목록 불러오는 중...</option>';
+
+        fetch('/api/locations/cities?country=' + encodeURIComponent(engCountry))
+                .then(res => res.json())
+                .then(cities => {
+                    allCities = cities;
+                    cityFilter.value = '';
+                    renderCities('');
+                    citySelect.disabled = false;
+                    cityFilter.disabled = false;
+                });
+    });
+
+    // 2단계: 도시 선택 시 Open-Meteo Geocoding API로 좌표/시간대 자동 세팅
+    citySelect.addEventListener('change', function() {
+        const city = this.value;
+        const korCountry = document.getElementById('countryInput').value;
+        if (!city) return;
+
+        document.getElementById('cityInput').value = city;
+        document.getElementById('titleInput').value = `${korCountry} ${city} 여행`;
+
+        fetch('/api/locations/detail?city=' + encodeURIComponent(city) + '&country=' + encodeURIComponent(korCountry))
+                .then(res => res.json())
+                .then(detail => {
+                    document.getElementById('latInput').value = detail.latitude;
+                    document.getElementById('lonInput').value = detail.longitude;
+                    document.getElementById('tzInput').value = detail.timezone;
+
+                    apiResultInfo.classList.remove('d-none');
+                    apiResultInfo.innerHTML = `<strong>API 좌표 매칭 완료:</strong> ${korCountry} - ${city} `
+                            + `(위도: <code>${detail.latitude}</code>, 경도: <code>${detail.longitude}</code>, 시간대: <code>${detail.timezone}</code>)`;
+                });
+    });
+</script>
+{{> layouts/footer }}

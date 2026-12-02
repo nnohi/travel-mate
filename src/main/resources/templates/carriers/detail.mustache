@@ -1,0 +1,133 @@
+{{> layouts/header }}
+<div class="row g-4">
+    <div class="col-md-5">
+        <img src="{{carrier.imageUrl}}" class="img-fluid rounded shadow-sm w-100" alt="{{carrier.name}}">
+    </div>
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <span class="badge bg-dark mb-2">{{carrier.sizeInch}}인치 · {{carrier.color}} · {{carrier.brand}}</span>
+                        <h3 class="fw-bold">{{carrier.name}}</h3>
+                    </div>
+                    <form action="/wishes/toggle" method="post">
+                        <input type="hidden" name="carrierId" value="{{carrier.id}}">
+                        <input type="hidden" name="redirectUrl" value="/carriers/{{carrier.id}}">
+                        <button type="submit" class="btn {{#isWished}}btn-danger{{/isWished}}{{^isWished}}btn-outline-danger{{/isWished}}">
+                            {{#isWished}}<i class="bi bi-heart-fill"></i> 찜 완료{{/isWished}}{{^isWished}}<i class="bi bi-heart"></i> 찜하기{{/isWished}}
+                        </button>
+                    </form>
+                </div>
+
+                <p class="text-muted">{{carrier.description}}</p>
+                <h4 class="text-primary fw-bold mb-3">1일 대여료: {{carrier.dailyPrice}}원</h4>
+                <hr>
+
+                <form method="post">
+                    <input type="hidden" name="carrierId" value="{{carrier.id}}">
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold"><i class="bi bi-airplane"></i> 내 여행 일정 불러오기 (선택 사항)</label>
+                        <select name="tripPlanId" id="tripSelect" class="form-select">
+                            <option value="">일정 연동 안 함 (날짜 직접 선택)</option>
+                            {{#myTrips}}
+                                <option value="{{id}}" data-start="{{startDate}}" data-end="{{endDate}}">
+                                    {{title}} ({{startDate}} ~ {{endDate}})
+                                </option>
+                            {{/myTrips}}
+                        </select>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">대여 시작일 (출발일)</label>
+                            <input type="date" id="rentalStart" name="rentalStart" class="form-control"
+                                   value="{{#selectedTrip}}{{startDate}}{{/selectedTrip}}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">반납 예정일 (귀국일)</label>
+                            <input type="date" id="rentalEnd" name="rentalEnd" class="form-control"
+                                   value="{{#selectedTrip}}{{endDate}}{{/selectedTrip}}" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold"><i class="bi bi-box-seam"></i> 캐리어 수령 / 반납 방법 선택</label>
+                        <div class="form-check p-3 border rounded mb-2">
+                            <input class="form-check-input ms-0 me-2" type="radio" name="receiveMethod" id="methodDelivery" value="DELIVERY" checked>
+                            <label class="form-check-label fw-bold" for="methodDelivery">
+                                <i class="bi bi-truck"></i> 왕복 택배 배송 (+6,000원)
+                            </label>
+                            <div class="small text-muted ms-4">출국 2일 전까지 집 앞 배송, 귀국 후 문 앞 회수 택배 반납</div>
+                        </div>
+                        <div class="form-check p-3 border rounded">
+                            <input class="form-check-input ms-0 me-2" type="radio" name="receiveMethod" id="methodAirport" value="AIRPORT">
+                            <label class="form-check-label fw-bold" for="methodAirport">
+                                <i class="bi bi-building"></i> 직접 가서 수령 및 반납 (배송비 무료 0원)
+                            </label>
+                            <div class="small text-muted ms-4">출국/귀국 당일 공항 또는 서울역 픽업 부스에서 직접 수령·반납</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3" id="deliveryBox">
+                        <label class="form-label fw-bold">배송받을 주소</label>
+                        <input type="text" name="deliveryAddress" class="form-control" placeholder="예: 서울시 구로구 경인로 445 (상세주소 포함)">
+                    </div>
+
+                    <div class="mb-3 d-none" id="airportBox">
+                        <label class="form-label fw-bold">수령 및 반납 지점 선택</label>
+                        <select name="pickupHub" class="form-select">
+                            <option value="인천공항 제1터미널">인천공항 제1터미널 픽업센터</option>
+                            <option value="인천공항 제2터미널">인천공항 제2터미널 픽업센터</option>
+                            <option value="김포공항 국제선청사">김포공항 국제선청사</option>
+                            <option value="서울역 도심공항터미널">서울역 도심공항터미널</option>
+                        </select>
+                    </div>
+
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="submit" formaction="/cart/add" class="btn btn-outline-primary btn-lg flex-grow-1">
+                            <i class="bi bi-cart"></i> 장바구니 담기
+                        </button>
+                        <button type="submit" formaction="/rentals/direct" class="btn btn-primary btn-lg flex-grow-1">
+                            <i class="bi bi-lightning-charge"></i> 바로 대여 예약
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const methodDelivery = document.getElementById('methodDelivery');
+    const methodAirport = document.getElementById('methodAirport');
+    const deliveryBox = document.getElementById('deliveryBox');
+    const airportBox = document.getElementById('airportBox');
+
+    function toggleMethod() {
+        if (methodDelivery.checked) {
+            deliveryBox.classList.remove('d-none');
+            airportBox.classList.add('d-none');
+        } else {
+            deliveryBox.classList.add('d-none');
+            airportBox.classList.remove('d-none');
+        }
+    }
+    methodDelivery.addEventListener('change', toggleMethod);
+    methodAirport.addEventListener('change', toggleMethod);
+
+    const tripSelect = document.getElementById('tripSelect');
+        {{#selectedTrip}}
+        tripSelect.value = "{{id}}";
+        {{/selectedTrip}}
+
+    tripSelect.addEventListener('change', function() {
+        const opt = this.options[this.selectedIndex];
+        if (opt.dataset.start && opt.dataset.end) {
+            document.getElementById('rentalStart').value = opt.dataset.start;
+            document.getElementById('rentalEnd').value = opt.dataset.end;
+        }
+    });
+</script>
+{{> layouts/footer }}

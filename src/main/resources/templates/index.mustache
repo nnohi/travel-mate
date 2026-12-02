@@ -1,0 +1,125 @@
+{{> layouts/header }}
+
+<!-- 1. 첫 화면: 사진 카드 -->
+<section class="hero-card">
+    <div class="hero-text">
+        <h1 class="font-title">다음 여행은<br>짐 걱정 없이 떠나요</h1>
+        <p>일정과 예산, 준비물 체크리스트, 캐리어 대여까지.<br>여행 준비를 한 곳에서 끝내세요.</p>
+        <a href="/trips/new" class="btn-white">여행 일정 만들기</a>
+    </div>
+</section>
+
+<form action="/info" method="get" class="search-pill">
+    <i class="bi bi-search"></i>
+    <input type="text" name="city" placeholder="도시를 검색해 보세요 (예: 도쿄, 파리, 제주)" required>
+    <button type="submit" class="btn-main">검색</button>
+</form>
+
+<!-- 2. 인치별 캐리어 (작은 크기부터) -->
+<section class="section-block">
+    <h2 class="section-title">인치별 캐리어</h2>
+    <p class="section-sub">작은 크기부터 큰 크기까지, 여행 기간에 맞춰 골라 보세요.</p>
+
+    <div class="size-strip">
+        {{#carriers}}
+            <a href="/carriers/{{id}}" class="size-card" data-inch="{{sizeInch}}">
+                <div class="size-photo">
+                    <img src="{{imageUrl}}" alt="{{name}}">
+                </div>
+                <div class="size-meta">
+                    <span class="size-inch">{{sizeInch}}인치</span>
+                    <span class="size-price">1일 {{dailyPrice}}원</span>
+                </div>
+                <div class="size-name">{{color}}</div>
+            </a>
+        {{/carriers}}
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="/carriers" class="btn-line">전체 캐리어 보기</a>
+    </div>
+</section>
+
+<!-- 3. 여행 준비 -->
+<section class="section-block">
+    <div class="row g-4 align-items-center">
+        <div class="col-lg-6">
+            <div class="stack-panel">
+                <div class="mini-card">
+                    <span class="mini-icon"><i class="bi bi-calendar-event"></i></span>
+                    <div>
+                        <div>여행 일정</div>
+
+                    </div>
+                </div>
+                <div class="mini-card">
+                    <span class="mini-icon"><i class="bi bi-wallet2"></i></span>
+                    <div>
+                        <div>예산과 경비</div>
+
+                    </div>
+                </div>
+                <div class="mini-card">
+                    <span class="mini-icon"><i class="bi bi-check2-square"></i></span>
+                    <div>
+                        <div>준비물 체크</div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 ps-lg-5">
+            <h2 class="mb-3" style="font-size: clamp(1.7rem, 3vw, 2.3rem);">여행 준비는<br>일정부터 시작해요</h2>
+            <p class="mb-4" style="color: #757F99;">
+                도시와 날짜를 정하면 박수를 계산하고, 그에 맞는 캐리어 크기를 추천해 드려요.
+                캐리어는 집으로 받는 왕복 택배와 공항 직접 수령 중에서 고를 수 있어요.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="/trips/new" class="btn-main">여행 일정 만들기</a>
+                <a href="/trips" class="btn-line">내 일정 보기</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. 정보와 이야기 -->
+<section class="section-block pb-3">
+    <h2 class="section-title">떠나기 전에 확인해요</h2>
+    <p class="section-sub">여행지 정보와 다른 사람들의 후기를 한곳에서 볼 수 있어요.</p>
+
+    <div class="row g-3">
+        <div class="col-lg-5">
+            <div class="tile tile-dark">
+                <span class="tile-icon"><i class="bi bi-cloud-sun"></i></span>
+                <div>
+                    <h4>실시간 여행 정보</h4>
+                    <p>날씨, 환율, 비행시간, 비자와 전압까지 도시를 검색하면 한 번에 보여줘요.</p>
+                    <form action="/info" method="get" class="tile-form">
+                        <input type="text" name="city" placeholder="도시 이름" required>
+                        <button type="submit">조회</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+            <a href="/community" class="tile tile-blue">
+                <span class="tile-icon"><i class="bi bi-chat-dots"></i></span>
+                <div>
+                    <h4>여행 후기와 Q&amp;A</h4>
+                    <p>다녀온 사람들의 후기를 읽고, 궁금한 점은 질문으로 남겨요.</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <a href="/members/mypage" class="tile tile-white">
+                <span class="tile-icon" style="background: #EAF1F1;"><i class="bi bi-person"></i></span>
+                <div>
+                    <h4>마이페이지</h4>
+                    <p>내 정보와 대여 현황을 확인해요.</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+{{> layouts/footer }}

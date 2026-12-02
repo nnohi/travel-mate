@@ -1,0 +1,32 @@
+{{> layouts/header }}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h4 class="fw-bold mb-3">커뮤니티 게시글 작성</h4>
+                <form action="/community/new" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">게시판 말머리</label>
+                        <select name="category" class="form-select">
+                            <option value="REVIEW">여행 후기 (REVIEW)</option>
+                            <option value="QNA">질문하기 (Q&amp;A)</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">제목</label>
+                        <input type="text" name="title" class="form-control" placeholder="제목을 입력하세요" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">내용</label>
+                        <textarea name="content" rows="6" class="form-control" placeholder="여행 팁, 캐리어 대여 후기, 궁금한 점을 자유롭게 작성해 주세요." required></textarea>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">등록하기</button>
+                        <a href="/community" class="btn btn-outline-secondary">취소</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{{> layouts/footer }}

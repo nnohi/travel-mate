@@ -1,0 +1,59 @@
+{{> layouts/header }}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <span class="badge bg-primary">{{trip.country}} · {{trip.city}}</span>
+        <span class="badge bg-secondary">시간대: {{trip.timezone}}</span>
+        <h3 class="fw-bold mt-1 mb-0">{{trip.title}}</h3>
+    </div>
+    <a href="/trips" class="btn btn-outline-secondary btn-sm">← 여행 목록으로</a>
+</div>
+
+<!-- 상단 요약 카드: 일정 & 실시간 날씨 & 추천 캐리어 -->
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="fw-bold text-primary">여행 일정 &amp; 메모</h6>
+                <p class="mb-1 fw-bold">{{trip.startDate}} ~ {{trip.endDate}} ({{trip.nights}}박 {{trip.days}}일)</p>
+                {{#trip.departurePlace}}<p class="mb-1 small"><i class="bi bi-airplane"></i> 출발 <strong>{{trip.departurePlace}}</strong></p>{{/trip.departurePlace}}
+                {{#trip.arrivalPlace}}<p class="mb-1 small"><i class="bi bi-geo-alt"></i> 도착 <strong>{{trip.arrivalPlace}}</strong></p>{{/trip.arrivalPlace}}
+                <p class="small text-muted mb-0">{{trip.memo}}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="fw-bold text-danger">현지 실시간 날씨 (API)</h6>
+                <p class="mb-1 fw-bold">{{currentWeather}}</p>
+                <a href="/info?city={{trip.city}}&lat={{trip.latitude}}&lon={{trip.longitude}}{{#trip.departurePlace}}&from={{trip.departurePlace}}{{/trip.departurePlace}}" class="small">
+                항공 · 비자 · 물가 상세정보 보기 →
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100 border-primary">
+            <div class="card-body">
+                <h6 class="fw-bold text-dark">맞춤 캐리어 대여 (선택)</h6>
+                <p class="small text-muted mb-2">{{trip.nights}}박 일정 추천 규격: <strong>{{trip.recommendedInch}}인치</strong></p>
+                {{#recommendedCarrier}}
+                    <a href="/carriers/{{id}}?tripPlanId={{trip.id}}" class="btn btn-sm btn-primary w-100">
+                    {{name}} 대여하기 (1일 {{dailyPrice}}원)
+                    </a>
+                {{/recommendedCarrier}}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 하단 2단 구성: 예산 관리 & 준비물 관리 -->
+<div class="row g-4">
+    <div class="col-md-6">
+{{>trips/_budget}}
+    </div>
+    <div class="col-md-6">
+{{>trips/_packing}}
+    </div>
+</div>
+{{> layouts/footer }}

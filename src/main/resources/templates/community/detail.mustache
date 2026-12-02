@@ -1,0 +1,72 @@
+{{> layouts/header }}
+<div class="card shadow-sm mb-4">
+    <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <div>
+                {{#post.qna}}<span class="badge bg-warning text-dark">{{post.categoryLabel}}</span>{{/post.qna}}
+                {{^post.qna}}<span class="badge bg-primary">{{post.categoryLabel}}</span>{{/post.qna}}
+                <span class="small text-muted ms-2">작성자: <strong>{{post.authorName}}</strong> · {{post.formattedDate}} · 조회 {{post.viewCount}}</span>
+            </div>
+            <a href="/community" class="btn btn-sm btn-outline-secondary">목록으로</a>
+        </div>
+        <h4 class="fw-bold mt-2 mb-3">{{post.title}}</h4>
+        <div class="p-3 bg-light rounded mb-3" style="white-space: pre-line; min-height: 120px;">{{post.content}}</div>
+
+        {{#canEdit}}
+            <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#editBox">수정하기</button>
+                <form action="/community/{{post.id}}/delete" method="post" onsubmit="return confirm('게시글을 삭제하시겠습니까?');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">삭제하기</button>
+                </form>
+            </div>
+
+            <div class="collapse mt-3" id="editBox">
+                <form action="/community/{{post.id}}/edit" method="post" class="border rounded p-3 bg-white">
+                    <div class="mb-2">
+                        <select name="category" class="form-select form-select-sm">
+                            <option value="REVIEW">여행 후기</option>
+                            <option value="QNA">Q&amp;A 질문</option>
+                        </select>
+                    </div>
+                    <div class="mb-2">
+                        <input type="text" name="title" class="form-control form-control-sm" value="{{post.title}}" required>
+                    </div>
+                    <div class="mb-2">
+                        <textarea name="content" rows="4" class="form-control form-control-sm" required>{{post.content}}</textarea>
+                    </div>
+                    <button type="submit" class="btn btn-sm btn-primary">수정 완료</button>
+                </form>
+            </div>
+        {{/canEdit}}
+    </div>
+</div>
+
+<!-- 댓글 영역 -->
+<div class="card shadow-sm">
+    <div class="card-body p-4">
+        <h6 class="fw-bold mb-3">댓글 / Q&amp;A 답변</h6>
+        <form action="/community/{{post.id}}/comments" method="post" class="d-flex gap-2 mb-3">
+            <input type="text" name="content" class="form-control" placeholder="댓글을 입력하세요 (로그인 필요)" required>
+            <button type="submit" class="btn btn-dark" style="width: 110px;">댓글 등록</button>
+        </form>
+
+        <ul class="list-group list-group-flush">
+            {{#comments}}
+                <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                    <div>
+                        <strong>{{authorName}}</strong>
+                        <span class="small text-muted ms-2">{{formattedDate}}</span>
+                        <div class="mt-1">{{content}}</div>
+                    </div>
+                    <form action="/community/{{post.id}}/comments/{{id}}/delete" method="post">
+                        <button type="submit" class="btn btn-sm btn-link text-danger">삭제</button>
+                    </form>
+                </li>
+            {{/comments}}
+            {{^comments}}
+                <li class="list-group-item text-muted small px-0">아직 등록된 댓글이 없습니다.</li>
+            {{/comments}}
+        </ul>
+    </div>
+</div>
+{{> layouts/footer }}

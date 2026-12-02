@@ -1,0 +1,23 @@
+{{> layouts/header }}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h4 class="fw-bold mb-3">로그인</h4>
+                <form action="/members/login" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">아이디</label>
+                        <input type="text" name="loginId" class="form-control" placeholder="user1 또는 admin" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">비밀번호</label>
+                        <input type="password" name="password" class="form-control" placeholder="1234" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">로그인</button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+{{> layouts/footer }}

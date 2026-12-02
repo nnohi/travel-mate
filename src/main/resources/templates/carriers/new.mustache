@@ -1,0 +1,49 @@
+{{> layouts/header }}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h4 class="fw-bold mb-3">[관리자] 새 캐리어 등록</h4>
+                <form action="/carriers/new" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">캐리어 모델명</label>
+                        <input type="text" name="name" class="form-control" required>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">브랜드</label>
+                            <input type="text" name="brand" class="form-control" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">크기(인치)</label>
+                            <select name="sizeInch" class="form-select">
+                                <option value="20">20인치</option>
+                                <option value="24">24인치</option>
+                                <option value="26">26인치</option>
+                                <option value="28">28인치</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">색상</label>
+                            <input type="text" name="color" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">1일 대여료 (원)</label>
+                        <input type="number" name="dailyPrice" class="form-control" value="4000" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">이미지 URL (비워두면 기본 이미지)</label>
+                        <input type="text" name="imageUrl" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">상세 설명</label>
+                        <textarea name="description" rows="3" class="form-control" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">캐리어 등록하기</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{{> layouts/footer }}

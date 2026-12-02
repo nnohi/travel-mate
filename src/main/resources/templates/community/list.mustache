@@ -1,0 +1,51 @@
+{{> layouts/header }}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="fw-bold">여행 커뮤니티</h3>
+    <a href="/community/new" class="btn btn-primary">+ 새 게시글 작성</a>
+</div>
+
+<div class="card shadow-sm mb-3">
+    <div class="card-body py-2 d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div class="btn-group btn-group-sm">
+            <a href="/community?category=ALL" class="btn btn-outline-dark">전체글</a>
+            <a href="/community?category=REVIEW" class="btn btn-outline-primary">여행 후기</a>
+            <a href="/community?category=QNA" class="btn btn-outline-warning text-dark">Q&amp;A 질문</a>
+        </div>
+        <form action="/community" method="get" class="d-flex gap-1">
+            <input type="text" name="keyword" value="{{keyword}}" class="form-control form-control-sm" placeholder="제목 또는 내용 검색">
+            <button type="submit" class="btn btn-sm btn-dark">검색</button>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+        <tr>
+            <th style="width: 110px;">구분</th>
+            <th>제목</th>
+            <th style="width: 120px;">작성자</th>
+            <th style="width: 150px;">작성일</th>
+            <th style="width: 80px;">조회</th>
+        </tr>
+        </thead>
+        <tbody>
+        {{#posts}}
+            <tr>
+                <td>
+                    {{#qna}}<span class="badge bg-warning text-dark">{{categoryLabel}}</span>{{/qna}}
+                    {{^qna}}<span class="badge bg-primary">{{categoryLabel}}</span>{{/qna}}
+                </td>
+                <td><a href="/community/{{id}}" class="text-decoration-none fw-bold text-dark">{{title}}</a></td>
+                <td>{{authorName}}</td>
+                <td class="small text-muted">{{formattedDate}}</td>
+                <td>{{viewCount}}</td>
+            </tr>
+        {{/posts}}
+        {{^posts}}
+            <tr><td colspan="5" class="text-center text-muted py-4">등록된 게시글이 없습니다. 첫 글을 남겨보세요!</td></tr>
+        {{/posts}}
+        </tbody>
+    </table>
+</div>
+{{> layouts/footer }}

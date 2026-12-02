@@ -1,0 +1,19 @@
+</main>
+
+<footer class="site-footer px-4 py-3 d-flex flex-wrap justify-content-between align-items-center gap-2 small">
+    <div>dongyang 노희정, 황지혜</div>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script>
+    // 지금 보고 있는 페이지의 메뉴 버튼을 진하게 표시
+    document.querySelectorAll('.tm-navbar a[data-match]').forEach(function (link) {
+        var path = window.location.pathname;
+        var hit = link.dataset.match.split(' ').some(function (k) { return path.startsWith(k); });
+        var ex = (link.dataset.exclude || '').split(' ').filter(Boolean).some(function (k) { return path.startsWith(k); });
+        if (hit && !ex) link.classList.add('active');
+    });
+</script>
+</body>
+</html>
