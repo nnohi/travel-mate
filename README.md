@@ -27,10 +27,12 @@
 5. [데이터베이스](#-5-데이터베이스)
 6. [파일 목록](#-6-파일-목록)
 7. [핵심 구현](#-7-핵심-구현)
-8. [구현 화면](#-8-구현-화면)
-9. [기대 효과](#-9-기대-효과)
-10. [결론 및 향후 발전 방안](#-10-결론-및-향후-발전-방안)
-11. [실행 방법](#-11-실행-방법)
+8. [인증과 권한](#-8-인증과-권한)
+9. [예외 처리](#-9-예외-처리)
+10. [구현 화면](#-10-구현-화면)
+11. [기대 효과](#-11-기대-효과)
+12. [결론 및 향후 발전 방안](#-12-결론-및-향후-발전-방안)
+13. [실행 방법](#-13-실행-방법)
 
 ---
 
@@ -284,7 +286,69 @@ travel-mate
 
 ---
 
-## 🖥 8. 구현 화면
+## 🔐 8. 인증과 권한
+
+### 인증 (로그인)
+- `HttpSession` 기반. 로그인에 성공하면 세션에 `loginMember`(회원 엔티티)를 저장하고, 로그아웃하면 세션에서 제거한다.
+- 로그인이 필요한 요청은 Controller에서 세션을 먼저 확인하고, 없으면 로그인 페이지로 보낸다.
+
+```java
+MemberEntity loginMember = (MemberEntity) session.getAttribute("loginMember");
+if (loginMember == null) return "redirect:/members/login";
+```
+
+### 권한
+| 구분 | 확인 방법 | 적용 |
+|:---|:---|:---|
+| 비회원 / 회원 | 세션에 `loginMember`가 있는지 | 일정·예산·준비물, 찜·장바구니·대여, 글쓰기 |
+| 본인 여부 | 데이터의 `memberId`와 로그인 회원 `id` 비교 | 일정 상세·삭제·예산·준비물, 대여 취소, 장바구니 삭제 |
+| 작성자 또는 관리자 | 작성자 id 비교 또는 `isAdmin()` | 게시글·댓글 수정·삭제 |
+| 관리자 | `role == ADMIN` | 캐리어 등록, 전체 대여 조회, 대여 상태 변경 |
+
+```java
+// 본인 일정이면 일정을, 아니면 null 반환 → 주소의 id만 바꿔 남의 일정에 접근하는 것을 막음
+private TripPlanEntity findMyTrip(Long id, HttpSession session) {
+    MemberEntity loginMember = (MemberEntity) session.getAttribute("loginMember");
+    if (loginMember == null) return null;
+    TripPlanEntity trip = tripPlanRepository.findById(id).orElse(null);
+    if (trip == null || !trip.getMemberId().equals(loginMember.getId())) return null;
+    return trip;
+}
+```
+
+```java
+// 게시글 수정: 작성자 본인 또는 관리자만
+if (!post.getMemberId().equals(member.getId()) && !member.isAdmin()) { ... }
+```
+
+---
+
+## ⚠️ 9. 예외 처리
+
+| 상황 | 처리 | 사용자에게 보이는 결과 |
+|:---|:---|:---|
+| 회원가입 빈 값 | `RedirectAttributes`로 에러 메시지 전달 | "모든 항목을 입력해 주세요." |
+| 아이디 중복 | `existsByLoginId()` 확인 | "이미 사용 중인 아이디입니다." |
+| 로그인 실패 | 아이디로 조회 후 비밀번호 비교 | "아이디 또는 비밀번호가 일치하지 않습니다." |
+| 로그인 안 한 상태로 회원 기능 접근 | 세션 확인 | 로그인 페이지로 이동 |
+| 다른 회원의 데이터 주소로 접근 | `findMyTrip()` 등 본인 확인 | 목록 페이지로 이동 |
+| 귀국일이 출발일보다 빠름 | 날짜 순서 검사 | "귀국일은 출발일보다 빠를 수 없습니다." |
+| 존재하지 않는 캐리어 | `IllegalArgumentException` | 대여 불가 안내 |
+| 이미 예약된 기간에 대여 | 점유 기간 중복 JPQL → `IllegalStateException` | "선택하신 기간(…)에 이미 예약된 캐리어입니다." |
+| 진행 중인 대여가 있는데 탈퇴 | 대여 상태 확인 | 탈퇴 불가 안내 |
+| 관리자 계정 탈퇴 | 권한 확인 | 탈퇴 불가 |
+| 외부 API 응답이 없거나 형식이 다름 | 응답이 `Map`인지 확인 후 사용 | 해당 정보만 비우고 나머지 화면은 정상 표시 |
+
+```java
+// 대여 기간 중복 → 예외 발생
+if (rentalRepository.existsOverlappingRental(carrierId, blockStart, blockEnd)) {
+    throw new IllegalStateException("선택하신 기간(" + blockStart + " ~ " + blockEnd + ")에 이미 예약된 캐리어입니다.");
+}
+```
+
+---
+
+## 🖥 10. 구현 화면
 
 | 여행 정보 검색 (날씨·환율·이동시간) |
 |:---:|
@@ -318,7 +382,7 @@ travel-mate
 
 ---
 
-## 🎯 9. 기대 효과
+## 🎯 11. 기대 효과
 
 | 대상 | 기대 효과 |
 |:---|:---|
@@ -330,7 +394,7 @@ travel-mate
 
 ---
 
-## 🏁 10. 결론 및 향후 발전 방안
+## 🏁 12. 결론 및 향후 발전 방안
 
 ### 결론
 TravelMate는 여행 일정, 예산, 준비물, 현지 정보, 캐리어 대여, 후기 공유를 하나의 서비스로 묶어 여행 준비 과정을 단순하게 만든 웹 서비스이다.
@@ -345,7 +409,7 @@ TravelMate는 여행 일정, 예산, 준비물, 현지 정보, 캐리어 대여,
 
 ---
 
-## 🚀 11. 실행 방법
+## 🚀 13. 실행 방법
 
 ### 1. Clone
 ```bash
